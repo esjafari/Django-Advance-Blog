@@ -4,6 +4,8 @@ from .models import Post
 from django.views.generic import ListView,DetailView,FormView,CreateView,UpdateView,DeleteView
 from .forms import ContactForm,PostForm
 from django.contrib.auth.mixins import LoginRequiredMixin,PermissionRequiredMixin
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
 
 def indexview(request):
@@ -87,3 +89,4 @@ class PostDeleteView(LoginRequiredMixin,DeleteView):
     model = Post
     success_url = '/blog/post/'
 
+ 
