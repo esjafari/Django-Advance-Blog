@@ -1,10 +1,11 @@
 services:
   backend:
-    command: sleep infinity  # به جای runserver فقط روشن بمون و خاموش نشو، تا VS Code بیاد داخلت. بعد خودت دستی runserver می‌زنی
+    command: sleep infinity
     volumes:
-      - ..:/workspaces:cached  # کل پروژه رو هم بده به /workspaces تا به Dockerfile و requirements هم دسترسی داشته باشی
-      - vscode-server:/root/.vscode-server  # <- مهم‌ترین خط: vscode-server رو ببر تو والیوم جدا
+      - ..:/workspaces:cached
+      - vscode-server:/root/.vscode-server
       - vscode-extensions:/root/.vscode-server/extensions
+
 volumes:
-  vscode-server:  # تعریف اون والیوم‌ها
+  vscode-server:
   vscode-extensions:

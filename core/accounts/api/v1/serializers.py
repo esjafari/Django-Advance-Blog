@@ -4,7 +4,10 @@ from django.core import exceptions
 from ...models import User
 from django.contrib.auth import authenticate
 from django.utils.translation import gettext_lazy as _
- 
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from django.core.exceptions import ValidationError as DjangoValidationError
+from ...models import Profile
+
 class RegistrationSerializer(serializers.ModelSerializer):
 
     password1 = serializers.CharField(max_length=255, write_only=True)
@@ -62,6 +65,10 @@ class CustomAuthTokenSerializer(serializers.Serializer):
                 raise serializers.ValidationError(
                     msg, code='authorization'
                 )
+            if not user.is_verified:
+                raise serializers.ValidationError(
+                    {'details':'user is not verified'}
+                )
         else:
             msg = _('Must include "username" and "password".')
             raise serializers.ValidationError(
@@ -70,3 +77,66 @@ class CustomAuthTokenSerializer(serializers.Serializer):
  
         attrs['user'] = user
         return attrs
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+
+    def validate(self, attrs):
+        validated_data = super().validate(attrs)
+        if not self.user.is_verified:
+            raise serializers.ValidationError(
+                {'details':'user is not verified'}
+            )
+        validated_data['email'] = self.user.email
+        validated_data['user_id'] = self.user.id
+        return validated_data
+
+ 
+ 
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(required=True)
+    new_password = serializers.CharField(required=True)
+    new_password1 = serializers.CharField(required=True)
+ 
+    def validate(self, attrs):
+        if attrs.get('new_password') != attrs.get('new_password1'):
+            raise serializers.ValidationError({
+                'new_password': 'New passwords do not match.'
+            })
+ 
+        try:
+            validate_password(attrs.get('new_password'))
+        except DjangoValidationError as e:
+            raise serializers.ValidationError({
+                'new_password': list(e.messages)
+            })
+ 
+ 
+class ProfileSerializer(serializers.ModelSerializer):
+    email = serializers.CharField(source='user.email', read_only=True)
+ 
+    class Meta:
+        model = Profile
+        fields = ('id', 'email', 'first_name', 'last_name', 'image', 'description')
+        read_only_fields = ['email']
+
+class ActivationResendSerializer(serializers.Serializer):
+    email = serializers.EmailField(required=True)
+
+    def validate(self, attrs):
+        email = attrs.get('email')
+        try:
+            user_obj = User.objects.get(email=email)
+        except User.DoesNotExist:
+            raise serializers.ValidationError(
+                {'detail': 'user does not exist'}
+            )
+        
+        if user_obj.is_verified:
+            raise serializers.ValidationError(
+                {'detail': 'user is already activated and verified'}
+            )
+
+    
+        attrs['user'] = user_obj
+        return super().validate(attrs)

@@ -7,8 +7,8 @@ from .models import User, Profile
 class CustomUserAdmin(UserAdmin):
     model = User
 
-    list_display = ('email', 'is_staff', 'is_active')
-    list_filter = ('is_staff', 'is_active', 'is_superuser')
+    list_display = ('email', 'is_staff', 'is_active','is_verified')
+    list_filter = ('is_staff', 'is_active', 'is_superuser','is_verified')
     search_fields = ('email',)
     ordering = ('email',)
 
@@ -20,7 +20,7 @@ class CustomUserAdmin(UserAdmin):
                 }),
         ('Permissions', {
             'fields': (
-                'is_staff', 'is_active', 'is_superuser'
+                'is_staff', 'is_active', 'is_superuser','is_verified'
                 ),
         }),
         ('group Permissions', {
@@ -39,7 +39,7 @@ class CustomUserAdmin(UserAdmin):
         (None, {
             'classes': ('wide',),
             'fields': ('email', 'password1', 'password2',
-                       'is_staff', 'is_active', 'is_superuser'),
+                       'is_staff', 'is_active', 'is_superuser','is_verified'),
         }),
     )
 
