@@ -1,17 +1,25 @@
-from rest_framework.decorators import api_view,permission_classes,action
+from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.response import Response
-from .serializers import PostSerializer,CategorySerializer
-from ...models import Post,Category
+from .serializers import PostSerializer, CategorySerializer
+from ...models import Post, Category
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from rest_framework.permissions import IsAuthenticated,IsAuthenticatedOrReadOnly,IsAdminUser
+from rest_framework.permissions import (
+    IsAuthenticated,
+    IsAuthenticatedOrReadOnly,
+    IsAdminUser,
+)
 from rest_framework.views import APIView
-from rest_framework.generics import GenericAPIView,ListCreateAPIView,RetrieveUpdateDestroyAPIView
+from rest_framework.generics import (
+    GenericAPIView,
+    ListCreateAPIView,
+    RetrieveUpdateDestroyAPIView,
+)
 from rest_framework import mixins
 from rest_framework import viewsets
 from .permissions import IsOwnerOrReadOnly
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.filters import SearchFilter,OrderingFilter
+from rest_framework.filters import SearchFilter, OrderingFilter
 from .paginations import DefaultPagination
 
 # @api_view(["GET", "POST"])
@@ -50,7 +58,7 @@ from .paginations import DefaultPagination
 #         serializer.is_valid(raise_exception=True)
 #         serializer.save()
 #         return Response(serializer.data)
-    
+
 #     elif request.method == "DELETE":
 #         post.delete()
 #         return Response(
@@ -58,8 +66,7 @@ from .paginations import DefaultPagination
 #             status=status.HTTP_204_NO_CONTENT
 #         )
 
- 
- 
+
 '''class PostList(APIView):
     """getting a list of posts and creating new posts"""
 
@@ -78,12 +85,13 @@ from .paginations import DefaultPagination
         serializer.save()
         return Response(serializer.data)'''
 
+
 class PostList(ListCreateAPIView):
     """getting a list of posts and creating new posts"""
+
     permission_classes = [IsAuthenticatedOrReadOnly]
     serializer_class = PostSerializer
     queryset = Post.objects.filter(status=True)
-
 
 
 '''class PostDetail(APIView):
@@ -114,12 +122,13 @@ class PostList(ListCreateAPIView):
 
 class PostDetail(RetrieveUpdateDestroyAPIView):
     """getting detail of the post and edit plus removing it"""
+
     permission_classes = [IsAuthenticatedOrReadOnly]
     serializer_class = PostSerializer
     queryset = Post.objects.filter(status=True)
 
 
-'''class PostViewSet(viewsets.ViewSet):
+"""class PostViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticatedOrReadOnly]
     serializer_class = PostSerializer
     queryset = Post.objects.filter(status=True)
@@ -143,30 +152,30 @@ class PostDetail(RetrieveUpdateDestroyAPIView):
         pass
     
     def destroy(self, request, pk=None):
-        pass'''
+        pass"""
 
-class PostModelViewSet(viewsets.ModelViewSet,IsOwnerOrReadOnly):
+
+class PostModelViewSet(viewsets.ModelViewSet, IsOwnerOrReadOnly):
     permission_classes = [IsAuthenticatedOrReadOnly]
     serializer_class = PostSerializer
     queryset = Post.objects.filter(status=True)
-    filter_backends = [DjangoFilterBackend,SearchFilter,OrderingFilter]
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     # filterset_fields = ['category', 'author', 'status']
-    filterset_fields = {'category': ['exact','in'], 'author': ['exact'], 'status': ['exact']}
-    search_fields = ['title', 'content']
-    ordering_fields = ['published_date']
+    filterset_fields = {
+        "category": ["exact", "in"],
+        "author": ["exact"],
+        "status": ["exact"],
+    }
+    search_fields = ["title", "content"]
+    ordering_fields = ["published_date"]
     pagination_class = DefaultPagination
-
 
     # @action(methods=['get'], detail=False)
     # def get_ok(self, request):
     #     return Response({'detail': 'ok'})
 
 
-
 class CategoryModelViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticatedOrReadOnly]
     serializer_class = CategorySerializer
     queryset = Category.objects.all()
-
-                    
-

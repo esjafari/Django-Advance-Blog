@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('blog', '0001_initial'),
+        ("blog", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='category',
-            name='name',
-            field=models.CharField(default='Uncategorized', max_length=250),
+            model_name="category",
+            name="name",
+            field=models.CharField(default="Uncategorized", max_length=250),
         ),
     ]

@@ -4,7 +4,6 @@ from django.dispatch import receiver
 from .users import User
 
 
-
 class Profile(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     first_name = models.CharField(max_length=250)
@@ -16,6 +15,7 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.user.email
+
 
 @receiver(post_save, sender=User)
 def save_profile(sender, instance, created, **kwargs):

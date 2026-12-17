@@ -1,12 +1,22 @@
+# general modules
 django>3.2,<3.3
 python-decouple
 pillow==10.4.0
 djangorestframework==3.14.0
+
+# third party modules
 markdown
 django-filter==23.5
 drf-yasg[validation]==1.21.7
 djangorestframework-simplejwt==5.3.1
-coreapi==2.3.3
+
+
+# deployment module
 
 # email third party modules
 django-mail-templated
+
+# refactoring and tests
+black
+flake8
+
