@@ -9,7 +9,7 @@ markdown
 django-filter==23.5
 drf-yasg[validation]==1.21.7
 djangorestframework-simplejwt==5.3.1
-
+coreapi==2.3.3
 
 # deployment module
 
@@ -20,3 +20,9 @@ django-mail-templated
 black
 flake8
 
+
+# background process and cache
+celery
+redis
+djoser
+django-celery-beat
