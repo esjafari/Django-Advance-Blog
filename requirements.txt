@@ -26,3 +26,4 @@ celery
 redis
 djoser
 django-celery-beat
+django-redis
